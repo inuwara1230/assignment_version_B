@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Inventory System</title>
+    <style>
+        :root {
+            --primary-color: #3f51b5;
+            --secondary-color: #f50057;
+            --background-color: #f5f5f5;
+            --card-background: #ffffff;
+            --text-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .card {
+            background: var(--card-background);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Utility Classes */
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        
+        /* Forms */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            width: 100%;
+        }
+        .btn-primary:hover { background-color: #303f9f; }
+        .btn-danger {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        .btn-danger:hover { background-color: #c51162; }
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        .btn-secondary:hover { background-color: #d5d5d5; }
+
+        /* Login Interface */
+        #login-section {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        #login-section h2 {
+            margin-bottom: 20px;
+        }
+
+        /* Inventory Interface */
+        #inventory-section h2 {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .inventory-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        @media (min-width: 768px) {
+            .inventory-layout {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+
+        /* Table Design */
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        .actions-cell {
+            display: flex;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <section id="login-section" class="card">
+            <h2 class="text-center">System Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required placeholder="Enter admin username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+            <p id="login-error" style="color: var(--secondary-color); margin-top: 10px;" class="text-center"></p>
+        </section>
+
+        <section id="inventory-section" class="card hidden">
+            <h2>
+                <span>Inventory Dashboard</span>
+                <div class="header-actions">
+                    <span id="user-display" style="font-size: 14px; font-weight: normal;"></span>
+                    <button id="logout-btn" class="btn-danger">Logout</button>
+                </div>
+            </h2>
+
+            <div class="inventory-layout">
+                <div class="card" style="box-shadow: none; border: 1px solid #ddd; padding: 20px;">
+                    <h3 id="form-title">Add New Item</h3>
+                    <form id="inventory-form" style="margin-top: 15px;">
+                        <input type="hidden" id="item-id">
+                        <div class="form-group">
+                            <label for="item-name">Item Name</label>
+                            <input type="text" id="item-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-sku">SKU Code</label>
+                            <input type="text" id="item-sku" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-quantity">Quantity</label>
+                            <input type="number" id="item-quantity" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-price">Price ($)</label>
+                            <input type="number" id="item-price" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-category">Category</label>
+                            <input type="text" id="item-category">
+                        </div>
+                        <button type="submit" id="submit-btn" class="btn-primary">Save Item</button>
+                        <button type="button" id="cancel-btn" class="btn-secondary hidden" style="margin-top: 10px; width: 100%;">Cancel Edit</button>
+                    </form>
+                </div>
+
+                <div>
+                    <h3>Current Stock</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>SKU</th>
+                                    <th>Qty</th>
+                                    <th>Price</th>
+                                    <th>Category</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-list">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+node_modules/
+.env
+addUser.js
+reset.js
